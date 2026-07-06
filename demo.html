@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>particle-glyph — 組み込みデモ</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #05060a; color: #e8e8ea;
+         font: 15px/1.7 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header.hero { padding: 40px 0 8px; }
+  h1 { font-size: 20px; letter-spacing: .04em; margin: 0 0 4px; }
+  p.lead { color: #9aa0aa; margin: 0 0 24px; }
+  h2 { font-size: 15px; letter-spacing: .06em; color: #aab; margin: 48px 0 10px;
+       border-top: 1px solid #1c1e26; padding-top: 24px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: #0d0f16; border: 1px solid #1c1e26; border-radius: 10px;
+        padding: 14px 16px; overflow-x: auto; font-size: 13px; color: #cdd3df; }
+
+  /* 埋め込み枠：ページの一部としてサイズ指定 */
+  .stage { width: 100%; height: 340px; border-radius: 14px; overflow: hidden;
+           background: #000; border: 1px solid #1c1e26; }
+  .stage.tall { height: 420px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 680px) { .row2 { grid-template-columns: 1fr; } }
+  .cap { color: #7b818c; font-size: 13px; margin: 8px 2px 0; }
+  footer { padding: 60px 0 40px; color: #6b7180; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>particle-glyph</h1>
+    <p class="lead">文字を点群化して字形に再結晶する GPU パーティクル。カーソルで押しのけて戻る。依存なし・WebGL2・フレームワーク非依存。</p>
+
+    <!-- ① カスタム要素：HTML だけで設置（枠のサイズにフィット） -->
+    <particle-glyph text="torifo" class="stage" style="display:block"></particle-glyph>
+    <p class="cap">↑ カスタム要素 <code>&lt;particle-glyph text="torifo"&gt;</code>（既定設定）。カーソルを乗せて / 掴んで動かしてみてください。</p>
+  </header>
+
+  <h2>① カスタム要素（HTMLだけ）</h2>
+  <pre>&lt;script type="module" src="particle-glyph.js"&gt;&lt;/script&gt;
+
+&lt;particle-glyph text="torifo"
+  style="display:block; width:100%; height:340px"&gt;&lt;/particle-glyph&gt;</pre>
+
+  <h2>② 属性で調整</h2>
+  <div class="row2">
+    <div>
+      <particle-glyph text="STUDIO" radius="0.12" strength="1.4" scatter="0.1"
+        colors="#7c5cff,#ff5cf0,#ffd15c" class="stage" style="display:block"></particle-glyph>
+      <p class="cap">狭い反応半径・強め・別配色</p>
+    </div>
+    <div>
+      <particle-glyph text="あそび" spring="2.5" scatter="0.4"
+        colors="#22d3ee,#34d399,#facc15,#fb7185" class="stage" style="display:block"></particle-glyph>
+      <p class="cap">柔らかい戻り・散り多め・日本語</p>
+    </div>
+  </div>
+  <pre>&lt;particle-glyph text="STUDIO" radius="0.12" strength="1.4" scatter="0.1"
+  colors="#7c5cff,#ff5cf0,#ffd15c"
+  style="display:block; width:100%; height:340px"&gt;&lt;/particle-glyph&gt;</pre>
+
+  <h2>③ JS API（React/Vue 等でも）</h2>
+  <div id="jsStage" class="stage tall"></div>
+  <p class="cap">↑ <code>new ParticleGlyph(el, opts)</code> で生成。3秒ごとに文字が切り替わります（<code>setText</code>）。</p>
+  <pre>import { ParticleGlyph } from './particle-glyph.js';
+
+const logo = new ParticleGlyph(document.querySelector('#stage'), {
+  text: 'dip',
+  radius: 0.22,      // 反応半径
+  strength: 1.0,     // 反応の強さ
+  spring: 5,         // 戻る力
+  scatter: 0.18,     // ばらけ
+});
+logo.setText('hello');            // 文字を差し替え
+logo.setOptions({ strength: 1.4 });
+logo.destroy();                   // 破棄（SPA/アンマウント時）</pre>
+
+  <h2>④ 調整パネル付き（<code>controls</code>）</h2>
+  <particle-glyph text="tune" controls class="stage tall" style="display:block"></particle-glyph>
+  <p class="cap"><code>&lt;particle-glyph controls&gt;</code> で左上にスライダー。値が決まったら属性/オプションに書き写してください。</p>
+
+  <footer>
+    背景として全面に敷くなら <code>&lt;particle-glyph fullscreen&gt;</code> または <code>new ParticleGlyph(el, { fullscreen: true })</code>。<br>
+    詳細は README.md を参照。
+  </footer>
+</div>
+
+<script type="module">
+  import { ParticleGlyph } from './particle-glyph.js';
+  // ③ JS API のデモ：文字を巡回
+  const logo = new ParticleGlyph('#jsStage', { text: 'torifo', colors: ['#38bdf8', '#a78bfa', '#f472b6'] });
+  const words = ['torifo', 'hello', 'WebGL', '2026'];
+  let i = 0;
+  window.__cycle = setInterval(() => { i = (i + 1) % words.length; logo.setText(words[i]); }, 3000);
+</script>
+</body>
+</html>

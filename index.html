@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>particle-glyph — 調整パネル</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  .hint { position: fixed; bottom: 22px; left: 0; right: 0; text-align: center;
+          font: 13px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em;
+          color: rgba(255,255,255,.5); z-index: 10; pointer-events: none; }
+</style>
+</head>
+<body>
+<!-- ライブラリ本体(particle-glyph.js)を読み込み、調整パネル付きで全画面表示。
+     ここで良い値が決まったら、その値を demo の属性/オプションに書き写す。 -->
+<div id="stage"></div>
+<div class="hint">CLICK &amp; DRAG</div>
+
+<script type="module">
+  import { ParticleGlyph } from './particle-glyph.js';
+  // 既定値はライブラリ側（DEFAULTS）＝“今の設定”。controls:true でスライダー表示。
+  window.logo = new ParticleGlyph('#stage', { controls: true });
+</script>
+</body>
+</html>
