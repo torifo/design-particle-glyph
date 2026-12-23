@@ -13,13 +13,15 @@
 A GPU particle logo that turns **any text into a point cloud that crystallizes into the glyphs**. Hover and particles nudge aside; grab and drag to carve them open, release and they heal back into shape. Blue→green→red color LUT.
 No backend, zero dependencies, runs on plain ES modules — usable as the `<particle-glyph>` custom element or via a JS API. A distilled reconstruction of the dip corporate site's effect (GPU fluid × particles).
 
+**Play**: https://torifo.github.io/design-particle-glyph/
+
 ## Screenshot
 
 ![torifo (defaults)](docs/screenshots/torifo.jpeg)
 
 ## Play / Demo
 
-- **Playground** (`index.html`): type any text, tune the reaction with sliders. Publish on GitHub Pages and anyone can play in the browser.
+- **Playground** (`index.html`): type any text, tune the reaction with sliders. It is published on GitHub Pages, so anyone can play in the browser.
 - **Embed demo** (`demo.html`): live examples of the custom element, attributes, JS API, and the controls panel.
 
 ## Usage (3 ways)
