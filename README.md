@@ -139,3 +139,7 @@ node --check particle-glyph.js   # JS 構文チェック
 3. `GL_POINTS` を加算合成で描画。密集部が明るく輝き、散ると個々の色が見える。
 
 > 本家 dip との差分：本格的な Navier-Stokes 流体、および他ユーザーのカーソルを共有する WebSocket 連携は省略しています。
+
+## ライセンス
+
+[MIT](LICENSE) © 2026 torifo

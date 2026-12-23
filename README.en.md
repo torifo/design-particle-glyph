@@ -139,3 +139,7 @@ After creating the repository, enable **Settings → Pages** on `main` / `/ (roo
 3. `GL_POINTS` are drawn with additive blending — dense areas glow bright, scattered ones reveal their individual colors.
 
 > Differences from the original dip: the full Navier-Stokes fluid and the WebSocket layer that shares other visitors' cursors are omitted.
+
+## License
+
+[MIT](LICENSE) © 2026 torifo
